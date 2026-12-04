@@ -1,0 +1,26 @@
+{
+  "health_response": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_name": "Logistic Regression",
+    "version": "1.0.0"
+  },
+  "prediction_request": {
+    "tenure_months": 44,
+    "monthly_charges_inr": 1224.17,
+    "total_charges_inr": 59757.62,
+    "contract_type": "Two year",
+    "internet_service": "Fiber",
+    "phone_service": "Yes",
+    "tech_support": "No",
+    "streaming_service": "No",
+    "payment_method": "Credit card",
+    "support_calls_last_90_days": 1,
+    "late_payments_last_6_months": 1
+  },
+  "prediction_response": {
+    "prediction": "Not Churn",
+    "churn_probability": 0.0983,
+    "risk_category": "Low"
+  }
+}

@@ -1,0 +1,45 @@
+Customer churn dataset inspection
+Dimensions: 1500 rows x 13 columns
+Duplicate records: 0
+Churn distribution: {'Not Churn': 1025, 'Churn': 475}
+Numerical features: tenure_months, monthly_charges_inr, total_charges_inr, support_calls_last_90_days, late_payments_last_6_months
+Categorical features: contract_type, internet_service, phone_service, tech_support, streaming_service, payment_method
+Missing values:
+{
+  "customer_id": 0,
+  "tenure_months": 22,
+  "monthly_charges_inr": 30,
+  "total_charges_inr": 52,
+  "contract_type": 0,
+  "internet_service": 219,
+  "phone_service": 0,
+  "tech_support": 0,
+  "streaming_service": 0,
+  "payment_method": 30,
+  "support_calls_last_90_days": 0,
+  "late_payments_last_6_months": 0,
+  "churn": 0
+}
+Invalid numeric values:
+{
+  "tenure_months": 6,
+  "monthly_charges_inr": 7,
+  "total_charges_inr": 7,
+  "support_calls_last_90_days": 0,
+  "late_payments_last_6_months": 0
+}
+IQR outlier counts:
+{
+  "tenure_months": 0,
+  "monthly_charges_inr": 37,
+  "total_charges_inr": 0,
+  "support_calls_last_90_days": 120,
+  "late_payments_last_6_months": 37
+}
+First five records (customer_id omitted):
+ tenure_months  monthly_charges_inr  total_charges_inr  contract_type internet_service phone_service tech_support streaming_service   payment_method  support_calls_last_90_days  late_payments_last_6_months     churn
+          69.0              1409.30           94447.97 Month-to-month              DSL           Yes          Yes               Yes Electronic check                           0                            0 Not Churn
+          48.0              1235.75           58899.35       Two year              DSL           Yes          Yes               Yes Electronic check                           0                            1 Not Churn
+          58.0              1662.51           93308.76       One year            Fiber           Yes           No               Yes Electronic check                           4                            1 Not Churn
+          60.0              1195.87           77000.41       One year              DSL           Yes           No                No     Mailed check                           2                            1 Not Churn
+          58.0              1553.47           98814.63       One year              DSL           Yes           No               Yes      Credit card                           2                            2     Churn

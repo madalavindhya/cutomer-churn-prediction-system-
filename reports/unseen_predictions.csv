@@ -1,0 +1,21 @@
+record_number,prediction,churn_probability,risk_category
+1,Not Churn,0.0983,Low
+2,Churn,0.9217,High
+3,Not Churn,0.4237,Medium
+4,Not Churn,0.2818,Low
+5,Not Churn,0.1853,Low
+6,Not Churn,0.4855,Medium
+7,Not Churn,0.205,Low
+8,Churn,0.5969,Medium
+9,Not Churn,0.417,Medium
+10,Not Churn,0.3783,Medium
+11,Churn,0.5736,Medium
+12,Churn,0.5306,Medium
+13,Not Churn,0.4074,Medium
+14,Not Churn,0.4538,Medium
+15,Not Churn,0.3247,Low
+16,Not Churn,0.3667,Medium
+17,Not Churn,0.2259,Low
+18,Not Churn,0.2882,Low
+19,Not Churn,0.312,Low
+20,Churn,0.8482,High

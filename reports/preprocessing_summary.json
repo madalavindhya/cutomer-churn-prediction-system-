@@ -1,0 +1,15 @@
+{
+  "source_rows": 1500,
+  "duplicate_rows": 0,
+  "train_rows": 1200,
+  "test_rows": 300,
+  "target_used_for_feature_engineering": false,
+  "customer_id_used_as_feature": false,
+  "preprocessing_fitted_on": "training split only",
+  "pipeline_steps": [
+    "CustomerDataCleaner",
+    "ChurnFeatureEngineer",
+    "ColumnTransformer",
+    "Logistic Regression"
+  ]
+}

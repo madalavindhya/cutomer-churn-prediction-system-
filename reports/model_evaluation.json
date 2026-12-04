@@ -1,0 +1,51 @@
+{
+  "best_model": "Logistic Regression",
+  "metrics": {
+    "accuracy": 0.7,
+    "precision": 0.52,
+    "recall": 0.6842105263157895,
+    "f1_score": 0.5909090909090909,
+    "roc_auc": 0.7689858793324776,
+    "selection_score": 0.6629924145174466
+  },
+  "confusion_matrix": [
+    [
+      145,
+      60
+    ],
+    [
+      30,
+      65
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n   Not Churn     0.8286    0.7073    0.7632       205\n       Churn     0.5200    0.6842    0.5909        95\n\n    accuracy                         0.7000       300\n   macro avg     0.6743    0.6958    0.6770       300\nweighted avg     0.7309    0.7000    0.7086       300\n",
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.7,
+      "precision": 0.52,
+      "recall": 0.6842,
+      "f1_score": 0.5909,
+      "roc_auc": 0.769,
+      "selection_score": 0.663
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.68,
+      "precision": 0.4941,
+      "recall": 0.4421,
+      "f1_score": 0.4667,
+      "roc_auc": 0.7085,
+      "selection_score": 0.5343
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.7367,
+      "precision": 0.6481,
+      "recall": 0.3684,
+      "f1_score": 0.4698,
+      "roc_auc": 0.7446,
+      "selection_score": 0.532
+    }
+  ]
+}

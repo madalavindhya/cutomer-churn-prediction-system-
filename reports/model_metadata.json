@@ -1,0 +1,30 @@
+{
+  "model_name": "Logistic Regression",
+  "version": "1.0.0",
+  "random_state": 42,
+  "selection_strategy": "0.50 * F1 + 0.30 * ROC-AUC + 0.20 * recall on stratified holdout",
+  "positive_class": "Churn",
+  "training_rows": 1200,
+  "test_rows": 300,
+  "features": [
+    "tenure_months",
+    "monthly_charges_inr",
+    "total_charges_inr",
+    "support_calls_last_90_days",
+    "late_payments_last_6_months",
+    "contract_type",
+    "internet_service",
+    "phone_service",
+    "tech_support",
+    "streaming_service",
+    "payment_method"
+  ],
+  "metrics": {
+    "accuracy": 0.7,
+    "precision": 0.52,
+    "recall": 0.6842105263157895,
+    "f1_score": 0.5909090909090909,
+    "roc_auc": 0.7689858793324776,
+    "selection_score": 0.6629924145174466
+  }
+}
