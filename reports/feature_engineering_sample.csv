@@ -1,0 +1,6 @@
+tenure_months,monthly_charges_inr,total_charges_inr,support_calls_last_90_days,late_payments_last_6_months,contract_type,internet_service,phone_service,tech_support,streaming_service,payment_method,tenure_category,average_monthly_spending_inr,service_usage_count,high_support_calls,frequent_late_payments,month_to_month_contract,loyal_customer
+69.0,1409.3,94447.97,0.0,0.0,Month-to-month,DSL,Yes,Yes,Yes,Electronic check,Long-Term Customer,1368.8111594202899,4,0,0,1,0
+48.0,1235.75,58899.35,0.0,1.0,Two year,DSL,Yes,Yes,Yes,Electronic check,Medium-Term Customer,1227.0697916666666,4,0,0,0,1
+58.0,1662.51,93308.76,4.0,1.0,One year,Fiber,Yes,No,Yes,Electronic check,Long-Term Customer,1608.771724137931,3,1,0,0,1
+60.0,1195.87,77000.41,2.0,1.0,One year,DSL,Yes,No,No,Mailed check,Long-Term Customer,1283.3401666666666,2,0,0,0,1
+58.0,1553.47,98814.63,2.0,2.0,One year,DSL,Yes,No,Yes,Credit card,Long-Term Customer,1703.7005172413794,3,0,1,0,1

@@ -41,7 +41,7 @@ Measured holdout comparison:
 | Random Forest | 0.6800 | 0.4941 | 0.4421 | 0.4667 | 0.7085 |
 | Gradient Boosting | 0.7367 | 0.6481 | 0.3684 | 0.4698 | 0.7446 |
 
-Logistic Regression is selected: its F1/ROC-AUC/recall balance gives the top composite score and it catches 65 of 95 holdout churn cases. See `reports/model_comparison.csv`, `classification_report.txt`, `confusion_matrix.png`, `roc_curve.png`, and `model_evaluation.json`.
+Logistic Regression is selected: its F1/ROC-AUC/recall balance gives the top composite score and it catches 65 of 95 holdout churn cases. See `reports/model_comparison.csv`, `classification_report.txt`, `confusion_matrix.png`, `roc_curve.png`, `model_evaluation.json`, and `feature_engineering_sample.csv`.
 
 ## 4. Predict the Unseen Customers
 

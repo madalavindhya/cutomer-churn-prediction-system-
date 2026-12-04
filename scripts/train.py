@@ -86,6 +86,10 @@ def main() -> None:
     if target.isna().any():
         raise ValueError("Unexpected churn labels found; expected 'Churn' or 'Not Churn'")
     features = dataset.loc[:, RAW_FEATURE_COLUMNS]
+    engineered_sample = ChurnFeatureEngineer().transform(
+        CustomerDataCleaner().transform(features.head())
+    )
+    engineered_sample.to_csv(REPORTS_DIR / "feature_engineering_sample.csv", index=False)
     x_train, x_test, y_train, y_test = train_test_split(
         features,
         target.astype(int),

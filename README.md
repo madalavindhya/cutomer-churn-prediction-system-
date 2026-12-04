@@ -129,5 +129,5 @@ Run `pytest -v`. The generated `reports/` contents include:
 
 - `dataset_inspection.json` and `.txt`: dimensions, types, first-five sample without IDs, missing/invalid values, duplicates, outliers, and class distribution.
 - `model_comparison.csv`, `classification_report.txt`, `confusion_matrix.png`, `roc_curve.png`, `model_evaluation.json`, and `model_metadata.json`.
-- `preprocessing_summary.json`, `unseen_predictions.csv`, and `api_demo_output.json`.
+- `preprocessing_summary.json`, `feature_engineering_sample.csv`, `unseen_predictions.csv`, and `api_demo_output.json`.
 - `DEMONSTRATION_GUIDE.md` and `VIVA_QUESTIONS.md`.
