@@ -105,51 +105,47 @@ Send the same JSON body above to `http://localhost:8000/predict`. If a previous 
 
 ## 7. Push and Demonstrate CI/CD
 
-The project is prepared for Git. Create an empty repository on GitHub (do not initialize it with a README), then from this project directory:
+The project is already pushed to [madalavindhya/cutomer-churn-prediction-system-](https://github.com/madalavindhya/cutomer-churn-prediction-system-). From this project directory, show its remote, clean status, and commit history:
 
 ```powershell
 git status
-git init
-git branch -M main
-git add .
-git commit -m "Build customer churn prediction system"
-git remote add origin https://github.com/<USERNAME>/customer-churn-api.git
-git push -u origin main
+git remote -v
+git log -4 --oneline
 ```
 
-Change `APP_VERSION` in `app/config.py` from `1.0.0` to `1.0.1`, then:
+The `1.0.1` version change was committed and pushed, triggering Actions. Run [47306226374](https://github.com/madalavindhya/cutomer-churn-prediction-system-/actions/runs/47306226374) succeeded: validation, hosted Docker build, and GHCR publish all passed. The first run exposed an invalid tag from the repository's trailing hyphen; the package name was corrected and the successful run published `ghcr.io/madalavindhya/customer-churn-api`.
+
+To demonstrate a new change during the exam, change `APP_VERSION` from `1.0.1` to `1.0.2`, then:
 
 ```powershell
 python -m scripts.train
 python -m scripts.evaluate
 python -m scripts.demo_api
 pytest -v
-git add app/config.py
-git add models reports
+git add app/config.py models reports
 git commit -m "Bump API version for deployment demo"
 git push origin main
 ```
 
 The push triggers `.github/workflows/ci-cd.yml`. In GitHub, open **Actions**, select **Customer churn CI/CD**, and inspect the run. Validation installs dependencies, lints, compiles, tests, and loads the model. Docker builds on pull requests and pushes; only a validated push to `main` logs in with `GITHUB_TOKEN` and publishes `latest` and `sha-<commit>` tags to GHCR.
 
-No repository remote or GitHub CLI is configured in this workspace, so create the remote and authenticate Git before the push. A workflow run or GHCR image cannot be claimed until this is done and verified in GitHub Actions.
+The publish job uses the Actions `GITHUB_TOKEN` with `packages: write`; no personal access token is stored in the repository. The public package is tagged `latest` and `sha-0488c5c`; both resolve to OCI index digest `sha256:10c2a1b05920596947a6a03584d5b53659053d77a9b16500e5971d537f29f234`.
 
 ## 8. Pull the Updated GHCR Image
 
-After the Actions publish job succeeds, copy the exact image path from the job summary. If the package is private, authenticate first using a GitHub token with `read:packages` (enter it directly when Docker prompts; never paste it into source or logs):
+Start Docker Desktop first. The GHCR package is public, so no login is needed. Pull and run the verified published image:
 
 ```powershell
-docker login ghcr.io -u <USERNAME>
-docker pull ghcr.io/<USERNAME>/customer-churn-api:latest
+docker pull ghcr.io/madalavindhya/customer-churn-api:latest
 docker stop churn-container
 docker rm churn-container
-docker run -d -p 8000:8000 --name churn-container ghcr.io/<USERNAME>/customer-churn-api:latest
+docker run -d -p 8000:8000 --name churn-container ghcr.io/madalavindhya/customer-churn-api:latest
 Invoke-RestMethod http://localhost:8000/health
 docker ps
 docker logs churn-container
 ```
 
-The updated health response should report version `1.0.1`. Confirm the image ID in `docker ps` against `docker images` and the Actions publish digest. GitHub login, workflow run, package publication, and this remote-image verification are pending repository access; do not describe them as complete until actually observed.
+The health response should report version `1.0.1`. Confirm the image ID in `docker ps` and compare the manifest with the Actions digest above. GitHub Actions and GHCR publication are verified. The local Docker engine is unavailable in this environment, so the final local pull/run/log check must be demonstrated after Docker Desktop is started.
 
 ## Project Structure
 

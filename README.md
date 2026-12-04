@@ -99,29 +99,35 @@ docker logs churn-container
 docker ps
 ```
 
-The local Docker CLI was present during project setup, but the Docker Desktop Linux engine was stopped; image build/container execution must be run after starting Docker Desktop. No local Docker success is claimed.
+The local Docker CLI is present, but Docker Desktop's Linux engine is unavailable in this environment, so the image could not be run locally. GitHub Actions did build and publish the image; start Docker Desktop before running the local container commands or pulling it here.
 
 ## GitHub Actions and GHCR
 
 The workflow runs on pushes to `main` and pull requests targeting `main`. It installs dependencies, runs Ruff, checks Python compilation, runs pytest and loads the artifact. Docker images are built on pull requests without publishing. Successful pushes to `main` build and publish `ghcr.io/<owner>/customer-churn-api` with `latest` and `sha-<commit>` tags using the least-privilege `GITHUB_TOKEN` package permission.
 
-Create an empty GitHub repository, then set the remote and push the local branch:
+This project is pushed to [madalavindhya/cutomer-churn-prediction-system-](https://github.com/madalavindhya/cutomer-churn-prediction-system-). Push future changes with:
 
 ```powershell
-git remote add origin https://github.com/<USERNAME>/customer-churn-api.git
-git push -u origin main
-```
-
-After changing `APP_VERSION` in `app/config.py`, test, commit, and push to trigger the workflow:
-
-```powershell
-pytest -v
-git add app/config.py
-git commit -m "Bump API version"
+git remote -v
+git status
 git push origin main
 ```
 
-Inspect **GitHub > Actions** for each stage and the image digest. The package may initially be private; sign in to GHCR before pulling if required. The current workspace has no GitHub remote, GitHub CLI, or configured repository credentials, so workflow execution and publishing require your repository URL and authenticated Git access. These remote stages have not been claimed as completed.
+The committed version change to `1.0.1` triggered Actions. Run [47306226374](https://github.com/madalavindhya/cutomer-churn-prediction-system-/actions/runs/47306226374) completed successfully: validation passed, the hosted Docker build passed, and GHCR publishing passed. The first run failed because the GitHub repository name ends in a hyphen, which made an invalid Docker tag; the workflow was corrected to publish under the stable package name `customer-churn-api`.
+
+The public image is `ghcr.io/madalavindhya/customer-churn-api` with `latest` and `sha-0488c5c` tags. Both tags resolve to OCI index digest `sha256:10c2a1b05920596947a6a03584d5b53659053d77a9b16500e5971d537f29f234`. To demonstrate another automatic run, change `APP_VERSION` to `1.0.2`, retrain, test, commit, and push:
+
+```powershell
+python -m scripts.train
+python -m scripts.evaluate
+python -m scripts.demo_api
+pytest -v
+git add app/config.py models reports
+git commit -m "Bump API version for deployment demo"
+git push origin main
+```
+
+Inspect **GitHub > Actions** for each stage and the published digest. This GHCR package is public, so Docker login is not required to pull it.
 
 ## Tests and Generated Outputs
 
