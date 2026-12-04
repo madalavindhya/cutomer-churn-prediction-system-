@@ -103,7 +103,7 @@ The local Docker CLI was present during project setup, but the Docker Desktop Li
 
 ## GitHub Actions and GHCR
 
-The workflow runs on pushes to `main` and pull requests targeting `main`. It installs dependencies, runs Ruff, checks Python compilation, runs pytest and loads the artifact. Docker images are built on pull requests without publishing. Successful pushes to `main` build and publish `ghcr.io/<owner>/<repository>` with `latest` and `sha-<commit>` tags using the least-privilege `GITHUB_TOKEN` package permission.
+The workflow runs on pushes to `main` and pull requests targeting `main`. It installs dependencies, runs Ruff, checks Python compilation, runs pytest and loads the artifact. Docker images are built on pull requests without publishing. Successful pushes to `main` build and publish `ghcr.io/<owner>/customer-churn-api` with `latest` and `sha-<commit>` tags using the least-privilege `GITHUB_TOKEN` package permission.
 
 Create an empty GitHub repository, then set the remote and push the local branch:
 
