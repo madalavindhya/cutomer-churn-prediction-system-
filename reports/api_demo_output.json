@@ -3,7 +3,7 @@
     "status": "ok",
     "model_loaded": true,
     "model_name": "Logistic Regression",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "prediction_request": {
     "tenure_months": 44,

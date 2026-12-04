@@ -1,6 +1,6 @@
 {
   "model_name": "Logistic Regression",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "random_state": 42,
   "selection_strategy": "0.50 * F1 + 0.30 * ROC-AUC + 0.20 * recall on stratified holdout",
   "positive_class": "Churn",

@@ -120,8 +120,12 @@ git push -u origin main
 Change `APP_VERSION` in `app/config.py` from `1.0.0` to `1.0.1`, then:
 
 ```powershell
+python -m scripts.train
+python -m scripts.evaluate
+python -m scripts.demo_api
 pytest -v
 git add app/config.py
+git add models reports
 git commit -m "Bump API version for deployment demo"
 git push origin main
 ```
